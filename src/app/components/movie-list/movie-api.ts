@@ -8,10 +8,11 @@ import {MovieListResponse} from '../../models/Movie';
 })
 
 export class MovieApi {
+  readonly BASE_API_URL: string = 'http://localhost:8000/api/v1/movies';
+  readonly MOVIE_API_ENDPOINT: string = '/movies/'
   private http: HttpClient = inject(HttpClient);
-  URL: string = 'http://localhost:8000/api/v1/movies/';
 
   getMovieList(): Observable<MovieListResponse> {
-    return this.http.get<MovieListResponse>(this.URL);
+    return this.http.get<MovieListResponse>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}`);
   }
 }
