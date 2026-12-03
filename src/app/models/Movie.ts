@@ -3,7 +3,3 @@ export interface Movie {
   title: string;
   description: string;
 }
-
-export interface MovieListResponse {
-  results: Movie[];
-}
