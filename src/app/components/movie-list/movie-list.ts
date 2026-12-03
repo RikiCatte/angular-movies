@@ -4,6 +4,7 @@ import {MovieApi} from '../../services/movie-api';
 import {Subscription} from 'rxjs';
 import {MovieItem} from '../movie-item/movie-item/movie-item';
 import {HttpErrorResponse} from '@angular/common/http';
+import {StreamingChannel} from '../../models/StreamingChannel';
 
 @Component({
   selector: 'app-movie-list',
@@ -17,6 +18,7 @@ export class MovieList {
   private api: MovieApi = inject(MovieApi);
   private subs: Subscription = new Subscription();
   movieList: WritableSignal<Movie[]> = signal([]);
+  channelList: WritableSignal<StreamingChannel[]> = signal([]);
 
   constructor() {
     this.getMovieList();
@@ -51,6 +53,19 @@ export class MovieList {
         },
         error: (e: HttpErrorResponse) => {
           throw Error(`Error while accessing API: ${e.status} - ${e.message}`);
+        }
+      })
+    );
+  }
+
+  getChannelList() {
+    this.subs.add(
+      this.api.getChannelList().subscribe({
+        complete: () => {
+          this.getChannelList();
+        },
+        error: (e: HttpErrorResponse) => {
+          throw Error(`Error while accessing API ${e}`);
         }
       })
     );
