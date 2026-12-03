@@ -1,5 +1,19 @@
-<div id="headerBackground" class="shadow"></div>
-<div class="container-fluid mt-3 mb-3">
-  <app-movie-list></app-movie-list>
-</div>
-<router-outlet></router-outlet>
+<!--<div id="headerBackground" class="shadow"></div>-->
+<!--<div class="container-fluid mt-3 mb-3">-->
+<!--  <app-movie-list></app-movie-list>-->
+<!--</div>-->
+<!--<router-outlet></router-outlet>-->
+
+<section class="container">
+  <h1>Movies - App</h1>
+  <hr>
+  <nav>
+    <a routerLink="/">Homepage</a> |
+    <a routerLink="/movies">Movies</a> |
+    <a routerLink="/login">Login</a>
+  </nav>
+  <hr>
+</section>
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

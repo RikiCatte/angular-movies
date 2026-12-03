@@ -1,0 +1,9 @@
+<section class="welcome">
+  @if (isLoggedIn()) {
+    <h1>Welcome back!</h1>
+    <p>Stato: <strong>Sei loggato</strong></p>
+  } @else {
+    <h1>Benvenuto!</h1>
+    <p>Stato: <strong>Non sei loggato</strong></p>
+  }
+</section>
