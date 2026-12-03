@@ -1,6 +1,6 @@
-import {Component, inject, OnDestroy, OnInit, signal, WritableSignal} from '@angular/core';
+import {Component, inject, signal, WritableSignal} from '@angular/core';
 import {Movie} from '../../models/Movie';
-import {MovieApi} from './movie-api';
+import {MovieApi} from '../../services/movie-api';
 import {Subscription} from 'rxjs';
 import {MovieItem} from '../movie-item/movie-item/movie-item';
 
