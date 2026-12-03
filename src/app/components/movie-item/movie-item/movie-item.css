@@ -7,3 +7,15 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* Keep the dropdown menu visible on the white card without needing a click. */
+.dropdown-menu {
+  display: block;
+  position: static !important;
+  transform: none !important;
+  margin-top: 0.5rem;
+  width: max-content;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}

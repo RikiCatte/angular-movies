@@ -17,7 +17,7 @@ export class MovieApi {
   }
 
   deleteMovie(movieId: number): Observable<Movie> {
-    return this.http.delete<Movie>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}/${movieId}`);
+    return this.http.delete<Movie>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}/${movieId}/`);
   }
 }
 
