@@ -16,7 +16,7 @@ export class MovieApi {
 
   // GET http://localhost:8000/api/v1/movies/
   getMovieList(): Observable<Movie[]> {
-    return this.http.get<Movie[]>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}`);
+    return this.http.get<Movie[]>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}/`);
   }
 
   // POST http://localhost:8000/api/v1/movies/X/
@@ -31,7 +31,7 @@ export class MovieApi {
 
   // POST http://localhost:8000/api/v1/movies/
   addMovie(movie: NewMovie) {
-    return this.http.post<Movie>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}`, movie);
+    return this.http.post<Movie>(`${this.BASE_API_URL}${this.MOVIE_API_ENDPOINT}/`, movie);
   }
 }
 
