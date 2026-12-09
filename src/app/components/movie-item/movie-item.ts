@@ -1,5 +1,5 @@
 import {Component, EventEmitter, input, InputSignal, Output} from '@angular/core';
-import {Movie} from '../../../models/Movie';
+import {Movie} from '../../models/Movie';
 
 @Component({
   imports: [],

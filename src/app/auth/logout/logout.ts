@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {Auth} from '../auth/auth';
+import {Auth} from '../auth';
 import {Subscription} from 'rxjs';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup} from '@angular/forms';
