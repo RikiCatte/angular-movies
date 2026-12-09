@@ -1,15 +1,17 @@
 import {Component, inject, signal, WritableSignal} from '@angular/core';
-import {Movie} from '../../models/Movie';
+import {Movie, NewMovie} from '../../models/Movie';
 import {MovieApi} from '../../services/movie-api';
 import {Subscription} from 'rxjs';
-import {MovieItem} from '../movie-item/movie-item/movie-item';
+import {MovieItem} from '../movie-item/movie-item';
 import {HttpErrorResponse} from '@angular/common/http';
 import {StreamingChannel} from '../../models/StreamingChannel';
+import {MovieModal} from '../movie-modal/movie-modal';
 
 @Component({
   selector: 'app-movie-list',
   imports: [
-    MovieItem
+    MovieItem,
+    MovieModal
   ],
   styleUrl: './movie-list.css',
   templateUrl: './movie-list.html',
@@ -22,6 +24,7 @@ export class MovieList {
 
   constructor() {
     this.getMovieList();
+    this.getChannelList();
   }
 
   getMovieList() {
@@ -61,14 +64,29 @@ export class MovieList {
   getChannelList() {
     this.subs.add(
       this.api.getChannelList().subscribe({
-        complete: () => {
-          this.getChannelList();
+        next: (response: StreamingChannel[]) => {
+          this.channelList.set(response);
+          // next viene chiamato quando l'API restituisce i dati,
+          // che salviamo nel signal usato dal select del modal
         },
         error: (e: HttpErrorResponse) => {
           throw Error(`Error while accessing API ${e}`);
         }
       })
     );
+  }
+
+  onAddMovie(movie: NewMovie) {
+    this.subs.add(
+      this.api.addMovie(movie).subscribe({
+        error: (e: HttpErrorResponse) => {
+          console.log(e);
+        },
+        complete: () => {
+          this.getMovieList();
+        }
+      })
+    )
   }
 
   ngOnDestroy() {

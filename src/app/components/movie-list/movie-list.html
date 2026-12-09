@@ -3,6 +3,14 @@
     <div id="movies" class="shadow p-4 rounded">
       <div class="d-flex flex-wrap justify-content-between">
         <h2 class="fw-bold">Film</h2>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#addMovieModal"
+        >
+          Add a new Movie
+        </button>
       </div>
       <hr />
       @for(movie of movieList(); track $index) {
@@ -16,3 +24,7 @@
     </div>
   </div>
 </div>
+<app-movie-modal
+  [channelList]="channelList()"
+  (addMovieEvent)="onAddMovie($event)">
+</app-movie-modal>
