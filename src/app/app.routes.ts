@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import {Login} from './auth/login/login';
 import {MovieList} from './components/movie-list/movie-list';
-import {Welcome} from './welcome/welcome';
+import {Welcome} from './components/welcome/welcome';
 
 export const routes: Routes = [
   { path: '', component: Welcome },
